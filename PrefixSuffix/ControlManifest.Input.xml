@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="PcfRevamp" constructor="PrefixSuffix" version="2.0.0"
+           display-name-key="Control_Name" description-key="Control_Desc"
+           control-type="virtual">
+
+    <!-- The number field the control is placed on -->
+    <property name="valueField" display-name-key="Value_Name" description-key="Value_Desc"
+              of-type-group="numbers" usage="bound" required="true" />
+
+    <!-- Text shown before and after the number. Not saved in the field. -->
+    <property name="prefix" display-name-key="Prefix_Name" description-key="Prefix_Desc"
+              of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="suffix" display-name-key="Suffix_Name" description-key="Suffix_Desc"
+              of-type="SingleLine.Text" usage="input" required="false" />
+
+    <property name="decimalPlaces" display-name-key="Decimals_Name" description-key="Decimals_Desc"
+              of-type="Whole.None" usage="input" required="false" />
+
+    <property name="thousandsSeparator" display-name-key="Thousands_Name" description-key="Thousands_Desc"
+              of-type="Enum" usage="input" required="false" default-value="yes">
+      <value name="yes" display-name-key="Option_Yes">1</value>
+      <value name="no" display-name-key="Option_No">0</value>
+    </property>
+
+    <property name="appearance" display-name-key="Appearance_Name" description-key="Appearance_Desc"
+              of-type="Enum" usage="input" required="false" default-value="filledDarker">
+      <value name="filledDarker" display-name-key="Appearance_FilledDarker">filled-darker</value>
+      <value name="outline" display-name-key="Appearance_Outline">outline</value>
+      <value name="underline" display-name-key="Appearance_Underline">underline</value>
+      <value name="filledLighter" display-name-key="Appearance_FilledLighter">filled-lighter</value>
+    </property>
+
+    <type-group name="numbers">
+      <type>Whole.None</type>
+      <type>FP</type>
+      <type>Decimal</type>
+      <type>Currency</type>
+    </type-group>
+
+    <resources>
+      <code path="index.ts" order="1" />
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <resx path="strings/PrefixSuffix.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>
